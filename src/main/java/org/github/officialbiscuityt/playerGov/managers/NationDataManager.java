@@ -1,4 +1,4 @@
-package org.github.officialbiscuityt.playerGov.Managers;
+package org.github.officialbiscuityt.playerGov.managers;
 
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -43,6 +43,7 @@ public class NationDataManager {
         data.set("nations." + id + ".id", id);
         data.set("nations." + id + ".owner", owner);
         data.set("nations." + id + ".ownerUUID", ownerUUID);
+        data.set("nations." + id + ".balance", 0);
 
         save();
     }
@@ -62,6 +63,24 @@ public class NationDataManager {
         }
 
         return new ArrayList<>(data.getConfigurationSection("nations.").getKeys(false));
+    }
+
+    public List<String> getAllNationNames() {
+        List<String> nationNames = new ArrayList<>();
+
+        if (data.getConfigurationSection("nations") == null) {
+            return nationNames;
+        }
+
+        for (String id : data.getConfigurationSection("nations").getKeys(false)) {
+            String nationName = data.getString("nations." + id + ".name");
+
+            if (nationName != null) {
+                nationNames.add(nationName);
+            }
+        }
+
+        return nationNames;
     }
 
 // Add | Delete members
@@ -228,6 +247,30 @@ data.set("nations." + id + ".description", null);
 
         return ownedNations;
     }
+
+    // Nation Treasury
+
+    public void addBalance (String id, double amount) {
+        Double addAmount = getBalance(id) + amount;
+        if (addAmount + getBalance(id) < Bukkit.getPluginManager().getPlugin("PlayerGov").getConfig().getDouble("economy.balanceMax")) {
+            data.set("nations." + id + ".balance", addAmount);
+            save();
+        }
+    }
+
+    public void removeBalance (String id, double amount) {
+        Double removeAmount = getBalance(id) - amount;
+        if (getBalance(id) - removeAmount > Bukkit.getPluginManager().getPlugin("PlayerGov").getConfig().getDouble("economy.balanceMin")) {
+            data.set("nations." + id + ".balance", removeAmount);
+            save();
+        }
+    }
+
+    public Double getBalance (String id) {
+        save();
+        return data.getDouble("nations." + id + ".balance");
+    }
+
     // Gets the amount of nation's a player owns
     public int getOwnedNationAmount(String ownerUUID) {
         return getOwnedNations(ownerUUID).size();

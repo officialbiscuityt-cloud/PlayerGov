@@ -1,6 +1,4 @@
-package org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands;
-
-import org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands.SubCommand;
+package org.github.officialbiscuityt.playerGov.commands.subCommands;
 
 import java.util.HashMap;
 import java.util.Map;

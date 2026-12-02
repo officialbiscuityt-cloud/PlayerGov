@@ -1,11 +1,11 @@
-package org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands;
+package org.github.officialbiscuityt.playerGov.commands.subCommands;
 
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
-import org.github.officialbiscuityt.playerGov.Managers.NationDataManager;
+import org.github.officialbiscuityt.playerGov.managers.NationDataManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -37,6 +37,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
             completions.add("description");
             completions.add("member");
             completions.add("list");
+            completions.add("treasury");
         }
 
         // Nation names
@@ -186,6 +187,47 @@ public class PlayerGovTabCompleter implements TabCompleter {
         }
 
 
+        // Treasury SubCommands
+        if ((args.length == 2) && args[0].equalsIgnoreCase("treasury")) {
+
+            if (!(sender instanceof Player player)) {
+                return completions;
+            }
+
+            String input = args[1].toLowerCase();
+            completions.add("deposit");
+            completions.add("withdraw");
+            completions.add("balance");
+        }
+        // Treasury Deposit
+        if ((args.length == 3)
+                && args[0].equalsIgnoreCase("treasury")
+                && args[1].equalsIgnoreCase("deposit")) {
+
+            String input = args[2].toLowerCase();
+
+            return nationDataManager.getAllNationNames().stream().filter(name -> name.toLowerCase().startsWith(input)).toList();
+        }
+
+        // Treasury Withdraw
+        if ((args.length == 3)
+                && args[0].equalsIgnoreCase("treasury")
+                && args[1].equalsIgnoreCase("withdraw")) {
+
+            String input = args[2].toLowerCase();
+
+            return nationDataManager.getAllNationNames().stream().filter(name -> name.toLowerCase().startsWith(input)).toList();
+        }
+
+        // Treasury Balance
+        if ((args.length == 3)
+                && args[0].equalsIgnoreCase("treasury")
+                && args[1].equalsIgnoreCase("balance")) {
+
+            String input = args[2].toLowerCase();
+
+            return nationDataManager.getAllNationNames().stream().filter(name -> name.toLowerCase().startsWith(input)).toList();
+        }
         return completions;
     }
 }

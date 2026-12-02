@@ -1,15 +1,12 @@
-package org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands;
+package org.github.officialbiscuityt.playerGov.commands.subCommands;
 
-import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
-import org.github.officialbiscuityt.playerGov.Managers.ConfigManager;
-import org.github.officialbiscuityt.playerGov.Managers.NationDataManager;
+import org.github.officialbiscuityt.playerGov.managers.ConfigManager;
+import org.github.officialbiscuityt.playerGov.managers.NationDataManager;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class NationListCommand implements SubCommand{
     private ConfigManager configManager;

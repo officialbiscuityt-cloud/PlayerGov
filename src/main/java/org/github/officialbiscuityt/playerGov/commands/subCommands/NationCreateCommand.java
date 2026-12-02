@@ -1,13 +1,11 @@
-package org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands;
+package org.github.officialbiscuityt.playerGov.commands.subCommands;
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
-import org.github.officialbiscuityt.playerGov.Managers.ConfigManager;
-import org.github.officialbiscuityt.playerGov.Managers.NationDataManager;
-import org.jetbrains.annotations.NotNull;
+import org.github.officialbiscuityt.playerGov.managers.ConfigManager;
+import org.github.officialbiscuityt.playerGov.managers.NationDataManager;
 
 import java.util.List;
 import java.util.UUID;

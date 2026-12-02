@@ -1,12 +1,11 @@
 package org.github.officialbiscuityt.playerGov.listeners;
 
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.github.officialbiscuityt.playerGov.Managers.ConfigManager;
-import org.github.officialbiscuityt.playerGov.Managers.NationDataManager;
+import org.github.officialbiscuityt.playerGov.managers.ConfigManager;
+import org.github.officialbiscuityt.playerGov.managers.NationDataManager;
 
 public class PlayerJoinListener implements Listener {
     private final NationDataManager nationDataManager;

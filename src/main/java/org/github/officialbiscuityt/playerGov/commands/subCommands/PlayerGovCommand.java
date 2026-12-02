@@ -1,4 +1,4 @@
-package org.github.officialbiscuityt.playerGov.commands.PlayerGovSubCommands;
+package org.github.officialbiscuityt.playerGov.commands.subCommands;
 
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;

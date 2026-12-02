@@ -1,6 +1,6 @@
 # ===============================
 # PLAYERGOV
-# VER: 0.01
+# DOWNLOADED ON VER: 1.1.0
 # Paper API: 26.2
 # TESTED_VERSIONS: 26.2
 # By: BiscuitPlays
@@ -10,8 +10,14 @@
 
 # ==Nation Admin Configuration==
 
-# Enable/Disable Vault Economy Features [FUTURE RELEASE]
-economyEnabled: true
+economy:
+  # Enable/Disable Vault Economy Features
+  economyEnabled: true
+  ## Set minimum for withdrawing from nation balance
+  balanceMin: 0
+  ## Set Maximum for depositing into nation balance (-1 for unlimited)
+  balanceMax: -1
+
 
 # (Not Case Sensitive)
 blockedNationNames:
@@ -50,3 +56,9 @@ messages:
 
   setDescription: "&aDescription for &e%nation% &aset!"
   deletedDescription: "&cDescription for &e%nation% &cdeleted"
+
+  depositFunds: "&aDeposited &e%amount% &ato &e%nation%&a!"
+  withdrawFunds: "&aWithdrawn &e%amount% &afrom &e%nation%&a!"
+  balance: "&e%nation%&a's balance is &e%amount%&a."
+  depositMax-error: "&e%nation%&c has reached the maximum balance allowed by the server!"
+  withdrawMax-error: "&e%nation% cannot have any more funds withdrawn from it!"

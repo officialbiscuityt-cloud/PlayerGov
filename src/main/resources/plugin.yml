@@ -1,10 +1,14 @@
 name: PlayerGov
-version: 0.01
+version: 1.1.0
 main: org.github.officialbiscuityt.playerGov.PlayerGov
 description: A powerful government RP/Nations Plugin :)
 author: BiscuitPlays
 website: https://github.com/officialbiscuityt-cloud/PlayerGov
 api-version: '26.2'
+
+softdepend:
+  - Vault
+  - PlaceholderAPI
 
 commands:
   playergov:
@@ -130,3 +134,19 @@ permissions:
   playergov.nationLimit.<Limit>:
     description: Customize the nation limit by permission
     default: true
+
+  playergov.treasury.deposit:
+    description: Deposit funds into your own nation
+    default: op
+
+  playergov.treasury.deposit.other:
+    description: Deposit funds into another's nation
+    default: op
+
+  playergov.treasury.withdraw:
+    description: Withdraw funds from your own nation
+    default: op
+
+  playergov.treasury.withdrawl.other:
+    description: Withdraw funds from your own nation
+    default: op
