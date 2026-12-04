@@ -56,7 +56,7 @@ public class PlayerGov extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(nationDataManager, configManager), this);
 
         // Register commands
-        getCommand("playergov").setExecutor(new PlayerGovCommand(manager));
+        getCommand("playergov").setExecutor(new PlayerGovCommand(manager, configManager));
         getCommand("playergov").setTabCompleter(new PlayerGovTabCompleter(nationDataManager));
     }
 

@@ -60,7 +60,7 @@ public class NationTransferCommand implements SubCommand {
         }
 
         if (!sender.hasPermission("playergov.transfer.other") && !isOwner) {
-            sender.sendMessage(ChatColor.RED + "You do not have permission to transfer this nation.");
+            sender.sendMessage(configManager.getMessage("not-owner", sender.getName().toString(), NDMname, ""));
             return;
         }
 

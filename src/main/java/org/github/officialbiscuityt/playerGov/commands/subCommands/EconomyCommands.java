@@ -30,8 +30,6 @@ public class EconomyCommands implements SubCommand {
     @Override
     public void execute(CommandSender sender, String[] args) {
 
-        if (sender.hasPermission("playerGov.")) {}
-
         if (args.length < 2) {
             sender.sendMessage(ChatColor.RED + "Usage: /pg treasury <deposit/withdraw/balance> <nation>");
             return;
@@ -39,6 +37,11 @@ public class EconomyCommands implements SubCommand {
 
         // Treasury Deposit
         if (args[1].equalsIgnoreCase("deposit")) {
+
+            if (!sender.hasPermission("playerGov.deposit")) {
+                return;
+            }
+
             if (args.length != 4) {
                 sender.sendMessage(
                         ChatColor.RED + "Usage: /pg treasury deposit <nation> <amount>"
@@ -50,8 +53,17 @@ public class EconomyCommands implements SubCommand {
             String nationId = nationDataManager.getid(nation);
 
             if (sender instanceof Player player) {
+                if (!nationDataManager.exists(nationId)) {
+                    player.sendMessage(configManager.getMessage("unknown-nation", sender.getName(), nation, ""));
+                    return;
+                }
+                String ownerUUID = nationDataManager.getOwnerUUID(nationId).toString();
+                if (!nationDataManager.getOwnerUUID(nationId).toString().equals(player.getUniqueId().toString())) {
+                    sender.sendMessage(configManager.getMessage("not-owner", sender.getName().toString(), nation, ""));
+                    return;
+                }
 
-            Double balMax = Bukkit.getPluginManager().getPlugin
+                Double balMax = Bukkit.getPluginManager().getPlugin
                     ("PlayerGov").getConfig().getDouble("economy.balanceMax");
 
                 if (balMax != null && (balMax == -1.0 || depositAmount < balMax)) {
@@ -79,6 +91,16 @@ public class EconomyCommands implements SubCommand {
             String nationId = nationDataManager.getid(nation);
 
             if (sender instanceof Player player) {
+                if (!nationDataManager.exists(nationId)) {
+                    player.sendMessage(configManager.getMessage("unknown-nation", sender.getName(), nation, ""));
+                    return;
+                }
+                String ownerUUID = nationDataManager.getOwnerUUID(nationId).toString();
+                if (!nationDataManager.getOwnerUUID(nationId).toString().equals(player.getUniqueId().toString())) {
+                    sender.sendMessage(configManager.getMessage("not-owner", sender.getName().toString(), nation, ""));
+                    return;
+                }
+
                 if (nationDataManager.getBalance(nationId) - withdrawAmount > Bukkit.getPluginManager().getPlugin("PlayerGov").getConfig().getDouble("economy.balanceMin")) {
                     PlayerGov.getEconomy().withdrawPlayer(player.getName(), withdrawAmount);
                     nationDataManager.addBalance(nationId, withdrawAmount);
@@ -92,14 +114,23 @@ public class EconomyCommands implements SubCommand {
         if (args[1].equalsIgnoreCase("balance")) {
             if (args.length != 3) {
                 sender.sendMessage(
-                        ChatColor.RED + "Usage: /pg treasury balance <nation> <amount>"
+                        ChatColor.RED + "Usage: /pg treasury balance <nation>"
                 );
                 return;
             }
-            String nation = args[2];
 
+            String nation = args[2];
+            String nationId = nationDataManager.getid(nation);
             if (sender instanceof Player player) {
-                String nationId = nationDataManager.getid(nation);
+                if (!nationDataManager.exists(nationId)) {
+                    player.sendMessage(configManager.getMessage("unknown-nation", sender.getName(), nation, ""));
+                    return;
+                }
+                String ownerUUID = nationDataManager.getOwnerUUID(nationId).toString();
+                if (!nationDataManager.getOwnerUUID(nationId).toString().equals(player.getUniqueId().toString())) {
+                    sender.sendMessage(configManager.getMessage("not-owner", sender.getName().toString(), nation, ""));
+                    return;
+                }
                 sender.sendMessage(configManager.getEconMessage("balance", player.getName().toString(), nation, String.valueOf(nationDataManager.getBalance(nationId))));
             }
         }

@@ -5,12 +5,16 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
+import org.bukkit.util.StringUtil;
 import org.github.officialbiscuityt.playerGov.managers.NationDataManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
-public class PlayerGovTabCompleter implements TabCompleter {
+import static java.util.stream.Collectors.toList;
+
+   public class PlayerGovTabCompleter implements TabCompleter {
 
     private final NationDataManager nationDataManager;
 
@@ -25,20 +29,21 @@ public class PlayerGovTabCompleter implements TabCompleter {
             String s,
             String[] args) {
 
-        List<String> completions = new ArrayList<>();
 
-        // Subcommands
+        // PlayerGov Parent SubCommands
         if (args.length == 1) {
-            completions.add("create");
-            completions.add("reload");
-            completions.add("disband");
-            completions.add("info");
-            completions.add("transfer");
-            completions.add("description");
-            completions.add("member");
-            completions.add("list");
-            completions.add("treasury");
+            List<String> subCommands = List.of(
+                    "create", "reload", "disband", "info",
+                    "transfer", "description", "member", "list", "treasury"
+            );
+
+            String input = args[0].toLowerCase();
+            return subCommands.stream()
+                    .filter(cmd -> cmd.startsWith(input))
+                    .toList();
         }
+
+        List<String> completions = new ArrayList<>();
 
         // Nation names
         if (args.length == 2 &&
@@ -56,7 +61,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
                             player.getUniqueId().toString()
                     ).stream()
                     .filter(nation ->
-                            nation.toLowerCase().startsWith(input))
+                            nation.toString().startsWith(input))
                     .toList();
         }
 
@@ -91,7 +96,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
             return nationDataManager.getOwnedNations(
                             ((Player) sender).getUniqueId().toString()
                     ).stream()
-                    .filter(name -> name.toLowerCase().startsWith(input))
+                    .filter(name -> name.toString().toLowerCase().startsWith(input))
                     .toList();
         }
 
@@ -106,7 +111,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
             return nationDataManager.getOwnedNations(
                             ((Player) sender).getUniqueId().toString()
                     ).stream()
-                    .filter(name -> name.toLowerCase().startsWith(input))
+                    .filter(name -> name.toString().toLowerCase().startsWith(input))
                     .toList();
         }
 
@@ -137,7 +142,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
             return nationDataManager.getOwnedNations(
                             ((Player) sender).getUniqueId().toString()
                     ).stream()
-                    .filter(name -> name.toLowerCase().startsWith(input))
+                    .filter(name -> name.toString().startsWith(input))
                     .toList();
         }
 
@@ -158,7 +163,8 @@ public class PlayerGovTabCompleter implements TabCompleter {
 
             String input = args[2].toLowerCase();
 
-            return nationDataManager.getOwnedNations(((Player) sender).getUniqueId().toString()).stream().filter(name -> name.toLowerCase().startsWith(input))
+            return nationDataManager.getOwnedNations(((Player) sender).getUniqueId().toString()).stream().filter(name -> name.toString()
+                            .toLowerCase().startsWith(input))
                     .toList();
         }
 
@@ -168,8 +174,13 @@ public class PlayerGovTabCompleter implements TabCompleter {
                 && (args[1].equalsIgnoreCase("kick")))) {
 
             String input = args[3].toLowerCase();
+            String nationId = nationDataManager.getid(args[2].toLowerCase());
 
-            return Bukkit.getOnlinePlayers().stream().map(Player::getName).filter(name -> name.toLowerCase().startsWith(input)).toList();
+            return nationDataManager.getMemberIds(nationId).stream()
+                    .map(Object::toString)
+                    .map(uuid -> Bukkit.getOfflinePlayer(UUID.fromString((String) uuid)).getName())
+                    .filter(name -> name != null && name.toString().toLowerCase().startsWith(input))
+                    .toList();
         }
 
         // List Members
@@ -180,9 +191,7 @@ public class PlayerGovTabCompleter implements TabCompleter {
             String input = args[2].toLowerCase();
 
             return nationDataManager.getOwnedNations(
-                            ((Player) sender).getUniqueId().toString()
-                    ).stream()
-                    .filter(name -> name.toLowerCase().startsWith(input))
+                            ((Player) sender).getUniqueId().toString()).stream().filter(name -> name.toString().toLowerCase().startsWith(input))
                     .toList();
         }
 

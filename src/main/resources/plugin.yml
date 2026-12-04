@@ -137,16 +137,27 @@ permissions:
 
   playergov.treasury.deposit:
     description: Deposit funds into your own nation
-    default: op
+    default: true
 
   playergov.treasury.deposit.other:
     description: Deposit funds into another's nation
     default: op
 
-  playergov.treasury.withdraw:
-    description: Withdraw funds from your own nation
+  playergov.treasury.balance:
+    description: Get the balance of your nation
+    default: true
+
+  playergov.treasury.balance.other:
+    description: Get the balance of another's nation
     default: op
 
-  playergov.treasury.withdrawl.other:
+  playergov.treasury.withdraw:
     description: Withdraw funds from your own nation
+    default: true
+
+  playergov.treasury.withdraw.other:
+    description: Withdraw funds from your own nation
+    default: op
+  playergov.help:
+    description: Get the help menu
     default: op

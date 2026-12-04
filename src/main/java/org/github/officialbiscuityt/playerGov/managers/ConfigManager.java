@@ -1,6 +1,7 @@
 package org.github.officialbiscuityt.playerGov.managers;
 
 import org.bukkit.ChatColor;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class ConfigManager {

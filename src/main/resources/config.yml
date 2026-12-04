@@ -23,11 +23,20 @@ economy:
 blockedNationNames:
   - TestName1
 
-# Disband nations if a player has been permanently banned
-disbandAfterBan: false
-
 # Limit how many nations your players can have! Set -1 for unlimited!
 nationLimit: -1
+
+database:
+  # Options: SQLITE or MYSQL
+  type: SQLITE
+
+  # Only used if type is set to MYSQL (DON'T TOUCH THIS UNLESS YOU KNOW WHAT IT DOES!)
+  host: "localhost"
+  port: 3306
+  database: "playergov"
+  username: "root"
+  password: "password"
+  useSSL: false
 
 
 # ==Messages==
@@ -43,6 +52,7 @@ messages:
   name-blocked: "&4The nation name %nation% is blocked on this server!"
   nation-transferred: "&aNation &e%nation% &awas transferred by &e%player% &ato &e%target%"
   unknown-nation: "&e%nation% &cdoes not exist!"
+  not-owner: "&4You do not own &e%nation%&4!"
 
   invite-success: "&e%target% &awas invited to &e%nation% &aby &e%player%&a!"
   pending-invite: "&aYou were invited to join a nation! Use /pg member accept/deny!"
@@ -57,8 +67,11 @@ messages:
   setDescription: "&aDescription for &e%nation% &aset!"
   deletedDescription: "&cDescription for &e%nation% &cdeleted"
 
-  depositFunds: "&aDeposited &e%amount% &ato &e%nation%&a!"
-  withdrawFunds: "&aWithdrawn &e%amount% &afrom &e%nation%&a!"
-  balance: "&e%nation%&a's balance is &e%amount%&a."
+  depositFunds: "&aDeposited &e$%amount% &ato &e%nation%&a!"
+  withdrawFunds: "&aWithdrawn &e$%amount% &afrom &e%nation%&a!"
+  balance: "&e%nation%&a's balance is &e$%amount%&a."
   depositMax-error: "&e%nation%&c has reached the maximum balance allowed by the server!"
   withdrawMax-error: "&e%nation% cannot have any more funds withdrawn from it!"
+
+  no-permission: "&4You do not have permission to use this command!"
+  not-player: "&4Only players can execute this command!"

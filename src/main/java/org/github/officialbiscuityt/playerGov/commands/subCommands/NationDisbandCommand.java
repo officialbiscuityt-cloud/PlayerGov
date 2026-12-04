@@ -64,7 +64,7 @@ public class NationDisbandCommand implements SubCommand{
             sender.sendMessage(configManager.getMessage("nation-disbanded", sender.getName(), NDMname, ""));
         }
         else {
-            sender.sendMessage(configManager.getPrefix() + ChatColor.RED + "You do not own" + " " + ChatColor.YELLOW + NDMname);
+            sender.sendMessage(configManager.getMessage("not-owner", sender.getName().toString(), NDMname, ""));
         }
 
         }
