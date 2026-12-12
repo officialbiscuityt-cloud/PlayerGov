@@ -34,7 +34,7 @@ import static java.util.stream.Collectors.toList;
         if (args.length == 1) {
             List<String> subCommands = List.of(
                     "create", "reload", "disband", "info",
-                    "transfer", "description", "member", "list", "treasury"
+                    "transfer", "description", "member", "list", "treasury", "help"
             );
 
             String input = args[0].toLowerCase();

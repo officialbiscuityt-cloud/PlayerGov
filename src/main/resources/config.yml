@@ -13,9 +13,9 @@
 economy:
   # Enable/Disable Vault Economy Features
   economyEnabled: true
-  ## Set minimum for withdrawing from nation balance
+  ## Set minimum nation balance
   balanceMin: 0
-  ## Set Maximum for depositing into nation balance (-1 for unlimited)
+  ## Set Maximum nation balance (-1 for unlimited)
   balanceMax: -1
 
 

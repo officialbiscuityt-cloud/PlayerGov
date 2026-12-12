@@ -369,15 +369,11 @@ public class NationDataManager {
     // Nation Treasury
     public void addBalance(String id, double amount) {
         double addAmount = getBalance(id) + amount;
-        if (addAmount < Bukkit.getPluginManager().getPlugin("PlayerGov").getConfig().getDouble("economy.balanceMax")) {
-            setBalance(id, addAmount);
-        }
+        setBalance(id, addAmount);
     }
     public void removeBalance(String id, double amount) {
         double removeAmount = getBalance(id) - amount;
-        if (removeAmount > Bukkit.getPluginManager().getPlugin("PlayerGov").getConfig().getDouble("economy.balanceMin")) {
-            setBalance(id, removeAmount);
-        }
+        setBalance(id, removeAmount);
     }
     private void setBalance(String id, double balance) {
         String sql = "UPDATE nations SET balance = ? WHERE id = ?";

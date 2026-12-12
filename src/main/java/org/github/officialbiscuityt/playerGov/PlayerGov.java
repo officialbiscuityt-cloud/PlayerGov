@@ -51,6 +51,7 @@ public class PlayerGov extends JavaPlugin {
         manager.register(new MemberCommands(nationDataManager, configManager));
         manager.register(new NationListCommand(nationDataManager, configManager));
         manager.register(new EconomyCommands(nationDataManager, configManager));
+        manager.register(new HelpCommand(configManager));
 
         // Load Listeners
         getServer().getPluginManager().registerEvents(new PlayerJoinListener(nationDataManager, configManager), this);
